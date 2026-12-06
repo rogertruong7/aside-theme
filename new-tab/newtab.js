@@ -45,13 +45,33 @@ query.addEventListener('keydown', (event) => {
   setMode(form.dataset.mode === 'ask' ? 'search' : 'ask');
 });
 
+// Ask starts the chat through the Aside CLI (via the helper), which opens it in Aside.
+// Without the CLI, fall back to Aside's own new tab with the text filled in.
+function ask(text) {
+  const target = askTarget(text);
+  if (target.open) return openInAside(target.open);
+  query.readOnly = true;
+  form.classList.add('busy');
+  query.value = 'Starting chat…';
+  chrome.runtime.sendNativeMessage(HOST, { ask: text, model: target.model, effort: target.effort }, (reply) => {
+    if (!chrome.runtime.lastError && reply?.ok) {
+      chrome.tabs.getCurrent((tab) => tab && chrome.tabs.remove(tab.id));
+      return;
+    }
+    query.readOnly = false;
+    form.classList.remove('busy');
+    query.value = text;
+    openInAside(`${ASIDE}newtab.html?mode=ask&q=${encodeURIComponent(text)}`);
+  });
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (form.classList.contains('busy')) return;
   const text = query.value.trim();
   if (!text) return;
   if (form.dataset.mode === 'ask') {
-    // Aside's own new tab, in Ask mode with your text filled in: press Return there to send.
-    openInAside(`${ASIDE}newtab.html?mode=ask&q=${encodeURIComponent(text)}`);
+    ask(text);
     return;
   }
   const url = asUrl(text);

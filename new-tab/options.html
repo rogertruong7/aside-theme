@@ -6,36 +6,33 @@
   <link rel="stylesheet" href="menu.css">
   <style>
     html { color-scheme: light dark; }
-    body { margin: 0; display: flex; justify-content: center; padding: 48px 0; background: #f2f2f7; }
-    @media (prefers-color-scheme: dark) { body { background: #1c1c1e; } }
+    body { margin: 0; display: flex; justify-content: center; padding: 48px 0; background: #f6f6f7; }
+    @media (prefers-color-scheme: dark) { body { background: #202124; } }
   </style>
 </head>
 <body>
-  <div class="sheet">
+  <main class="sheet">
     <div class="sheet-bar"><h2>Customise</h2></div>
     <div class="sheet-body">
       <input id="image" type="file" accept="image/*" hidden>
-      <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+      <section class="field">
+        <h3>Background</h3>
+        <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+        <div class="row">
+          <button id="choose-photo" type="button" class="btn">Choose image…</button>
+          <button id="remove-image" type="button" class="btn btn-quiet" hidden>Remove image</button>
+        </div>
+        <label class="row" for="colour"><input id="colour" class="swatch" type="color" value="#1f2a37"> Background colour</label>
+        <p class="hint">Shows when there's no image.</p>
+      </section>
 
-      <p class="section-label">Background</p>
-      <div class="group">
-        <button id="choose-photo" type="button" class="cell"><span class="action">Choose Photo…</span></button>
-        <label class="cell" for="colour"><span>Colour</span><input id="colour" class="swatch" type="color" value="#1f2a37"></label>
-        <button id="remove-image" type="button" class="cell destructive" hidden>Remove Photo</button>
-      </div>
-      <p class="footnote">The colour shows when there's no photo.</p>
-
-      <div class="group">
-        <label class="cell" for="show-logo"><span>Google Logo</span><input id="show-logo" class="switch" type="checkbox" role="switch" checked></label>
-        <label class="cell" for="show-bookmarks"><span>Bookmarks Bar</span><input id="show-bookmarks" class="switch" type="checkbox" role="switch" checked></label>
-      </div>
-
-      <div class="group">
-        <p class="cell"><span>Tab Colour</span><span class="value">Set in Aside</span></p>
-      </div>
-      <p class="footnote">Click your profile picture at the top right, then … next to your profile, then Change Color.</p>
+      <section class="field">
+        <h3>Show on new tab</h3>
+        <label class="check"><input id="show-logo" type="checkbox" checked> Google logo</label>
+        <label class="check"><input id="show-bookmarks" type="checkbox" checked> Bookmarks bar</label>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script src="settings.js"></script>
   <script src="options.js"></script>

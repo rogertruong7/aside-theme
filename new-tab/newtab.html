@@ -45,36 +45,62 @@
       </div>
       <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
     </form>
+    <div id="tools" class="tools" hidden>
+      <button id="attach" class="tool" type="button" title="Attach files: opens Aside's box with your text" aria-label="Attach files">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="project-btn" class="tool" type="button" popovertarget="project-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v4a8 8 0 0 1-16 0Z"/><path d="M6 9V6h12v3"/></svg><span id="project-label">Project</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div id="project-menu" class="tool-menu" popover></div>
+      <button id="confirm-btn" class="tool" type="button" popovertarget="confirm-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7Z"/><path d="M19 5v14"/></svg><span id="confirm-label">Skip confirmation</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div id="confirm-menu" class="tool-menu" popover>
+        <button type="button" role="menuitemradio" data-confirm="skip"><strong>Skip confirmation</strong><small>Proceed without asking for confirmation</small></button>
+        <button type="button" role="menuitemradio" data-confirm="ask"><strong>Ask first</strong><small>Ask before actions like send, pay, delete, or submit. Opens in Aside to send.</small></button>
+      </div>
+      <span class="spacer"></span>
+      <button id="model-btn" class="tool" type="button" popovertarget="model-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg><span id="model-label">Default model</span> <span id="effort-label" class="muted"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div id="model-menu" class="tool-menu" popover>
+        <p class="menu-heading">Model</p>
+        <div id="model-options"></div>
+        <p class="menu-heading">Thinking</p>
+        <div id="effort-options"></div>
+      </div>
+      <button id="mic" class="tool" type="button" aria-label="Dictate" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+    </div>
   </main>
 
   <button id="customise" type="button">Customise</button>
 
-  <dialog id="panel" class="sheet" autofocus aria-labelledby="panel-title">
+  <dialog id="panel" class="sheet" aria-labelledby="panel-title">
     <form method="dialog" class="sheet-bar">
       <h2 id="panel-title">Customise</h2>
-      <button class="done">Done</button>
+      <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </form>
     <div class="sheet-body">
       <input id="image" type="file" accept="image/*" hidden>
-      <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+      <section class="field">
+        <h3>Background</h3>
+        <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+        <div class="row">
+          <button id="choose-photo" type="button" class="btn">Choose image…</button>
+          <button id="remove-image" type="button" class="btn btn-quiet" hidden>Remove image</button>
+        </div>
+        <label class="row" for="colour"><input id="colour" class="swatch" type="color" value="#1f2a37"> Background colour</label>
+        <p class="hint">Shows when there's no image.</p>
+      </section>
 
-      <p class="section-label">Background</p>
-      <div class="group">
-        <button id="choose-photo" type="button" class="cell"><span class="action">Choose Photo…</span></button>
-        <label class="cell" for="colour"><span>Colour</span><input id="colour" class="swatch" type="color" value="#1f2a37"></label>
-        <button id="remove-image" type="button" class="cell destructive" hidden>Remove Photo</button>
-      </div>
-      <p class="footnote">The colour shows when there's no photo.</p>
-
-      <div class="group">
-        <label class="cell" for="show-logo"><span>Google Logo</span><input id="show-logo" class="switch" type="checkbox" role="switch" checked></label>
-        <label class="cell" for="show-bookmarks"><span>Bookmarks Bar</span><input id="show-bookmarks" class="switch" type="checkbox" role="switch" checked></label>
-      </div>
-
-      <div class="group">
-        <p class="cell"><span>Tab Colour</span><span class="value">Set in Aside</span></p>
-      </div>
-      <p class="footnote">Click your profile picture at the top right, then … next to your profile, then Change Color.</p>
+      <section class="field">
+        <h3>Show on new tab</h3>
+        <label class="check"><input id="show-logo" type="checkbox" checked> Google logo</label>
+        <label class="check"><input id="show-bookmarks" type="checkbox" checked> Bookmarks bar</label>
+      </section>
     </div>
   </dialog>
 
@@ -83,5 +109,6 @@
   <script src="bookmarks.js"></script>
   <script src="chats.js"></script>
   <script src="suggest.js"></script>
+  <script src="composer.js"></script>
 </body>
 </html>

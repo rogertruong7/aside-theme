@@ -35,7 +35,22 @@ without changing it. When you click a chat, New chat, Projects or Settings, it a
 that Aside page, which Aside allows. The page opens in a new tab and the new tab page closes.
 ⌘-click to keep it open.
 
-**Ask** opens Aside's own new tab in Ask mode with your text filled in. Press Return there to send
+**Ask** sends your prompt straight away through the Aside CLI and opens the new chat. Set the CLI
+up once:
+
+```sh
+aside login
+aside settings save-sessions enable
+```
+
+The row under the box in Ask mode works like Aside's:
+
+1. **Model** and thinking effort go with the prompt.
+2. **Skip confirmation** is how the CLI runs chats. Pick **Ask first** to finish in Aside's box instead.
+3. **+** (attach) and **Project** also open Aside's box with your text, since the CLI can't do those.
+4. The mic dictates into the box, where the browser supports it.
+
+Without the CLI, Ask opens Aside's own new tab with your text filled in. Press Return there to send
 it.
 
 If you loaded the extension under a different ID, pass it: `sh native-host/install.sh <id>`.

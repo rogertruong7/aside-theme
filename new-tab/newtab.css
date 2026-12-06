@@ -309,3 +309,91 @@ body:has(.bookmarks[hidden]) .chats { top: 12px; }
 .suggestion-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .suggestion-detail { flex: none; color: #5f6368; font-size: 13px; }
 .suggestion-detail::before { content: "— "; }
+
+#search.busy #q { color: #5f6368; }
+@media (prefers-reduced-motion: no-preference) {
+  #search.busy #q { animation: pulse 1.2s ease-in-out infinite; }
+}
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+/* Ask tools row, under the box, like Aside's. */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0 8px;
+}
+.tools[hidden] { display: flex; visibility: hidden; } /* keep its space so the box never moves */
+.tools .spacer { flex: 1; }
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
+  cursor: pointer;
+}
+.tool:hover, .tool:focus-visible, .tool[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  outline: none;
+}
+.tool[aria-pressed="true"] { background: rgb(234 67 53 / 0.75); }
+.tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.45)); }
+.tool .chev { width: 14px; height: 14px; opacity: 0.8; }
+.tool .muted { opacity: 0.8; }
+
+/* Tool menus: Liquid Glass popovers under their button. */
+.tool-menu {
+  position: fixed;
+  position-area: bottom span-right;
+  margin: 6px 0 0;
+  width: 260px;
+  max-height: 60vh;
+  padding: 6px;
+  border: 0;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.75);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 12px 40px rgb(0 0 0 / 0.25);
+  overflow-y: auto;
+  color: #1f1f1f;
+  font-size: 13px;
+}
+#model-menu { position-area: bottom span-left; }
+.tool-menu button {
+  display: grid;
+  width: 100%;
+  padding: 8px 10px 8px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.tool-menu button:hover, .tool-menu button:focus-visible { background: rgb(0 0 0 / 0.07); outline: none; }
+.tool-menu button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; top: 8px; }
+.tool-menu strong { font-weight: 500; }
+.tool-menu small { color: #5e5e5e; font-size: 12px; }
+.tool-menu .menu-link { padding-left: 10px; color: #0b57d0; }
+.menu-heading { margin: 8px 10px 2px; color: #5e5e5e; font-size: 12px; font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  .tool-menu { background: rgb(44 44 46 / 0.75); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 12px 40px rgb(0 0 0 / 0.4); color: #f1f1f1; }
+  .tool-menu button:hover, .tool-menu button:focus-visible { background: rgb(255 255 255 / 0.1); }
+  .tool-menu small, .menu-heading { color: #b4b4b4; }
+  .tool-menu .menu-link { color: #a8c7fa; }
+}
