@@ -53,12 +53,18 @@ function ask(text) {
   const target = askTarget(text);
   if (target.open) return openInAside(target.open);
   asking = true;
+  query.readOnly = true;
+  form.classList.add('busy');
+  query.value = 'Asking…';
   chrome.runtime.sendNativeMessage(HOST, { ask: text, model: target.model, effort: target.effort }, (reply) => {
-    asking = false;
     if (!chrome.runtime.lastError && reply?.ok) {
       chrome.tabs.getCurrent((tab) => tab && chrome.tabs.remove(tab.id));
       return;
     }
+    asking = false;
+    query.readOnly = false;
+    form.classList.remove('busy');
+    query.value = text;
     openInAside(`${ASIDE}newtab.html?mode=ask&q=${encodeURIComponent(text)}`);
   });
 }
