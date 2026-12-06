@@ -29,10 +29,11 @@ function setMode(mode) {
   for (const button of modeButtons) button.setAttribute('aria-checked', String(button.dataset.mode === mode));
   query.placeholder = placeholders[mode];
   query.setAttribute('aria-label', mode === 'ask' ? 'Ask Aside' : 'Search');
-  chrome.storage.local.set({ mode });
 }
 
-chrome.storage.local.get('mode').then(({ mode }) => setMode(mode === 'ask' ? 'ask' : 'search'));
+// Every new tab starts in Search; Ask is a click or Tab away.
+setMode('search');
+chrome.storage.local.remove('mode');
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
     setMode(button.dataset.mode);
