@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wallpaper New Tab settings</title>
+  <link rel="stylesheet" href="newtab.css">
+  <style>
+    body { display: block; background: #f1f3f4; color: #202124; }
+    .page { width: 360px; margin: 64px auto; padding: 24px; border-radius: 12px; background: #fff; font-size: 14px; }
+    .preview { height: 160px; margin-bottom: 20px; border-radius: 8px; background: var(--bg) center / cover no-repeat; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h2>Background</h2>
+    <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+
+    <label class="row">
+      <span>Your image</span>
+      <input id="image" type="file" accept="image/*">
+    </label>
+    <button id="remove-image" type="button" class="link">Remove image</button>
+
+    <label class="row">
+      <span>Colour</span>
+      <input id="colour" type="color" value="#1f2a37">
+    </label>
+    <p class="hint">The colour shows when there's no image.</p>
+
+    <label class="row">
+      <span>Show "Google" above search</span>
+      <input id="show-logo" type="checkbox" checked>
+    </label>
+
+    <h2>Header</h2>
+    <p class="hint">Aside sets the tab strip colour itself. Click your profile picture (top right), then … next to your profile, then Change Color.</p>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

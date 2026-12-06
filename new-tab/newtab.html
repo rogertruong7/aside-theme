@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <link rel="icon" media="(prefers-color-scheme: light)" href="icons/favicon-light.png">
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="icons/favicon-dark.png">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main>
+    <h1 id="logo" class="logo"><img src="google-logo.svg" alt="Google" width="272" height="92"></h1>
+    <form id="search" role="search">
+      <svg class="glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" name="q" type="search" placeholder="Search or type a URL" autocomplete="off" spellcheck="false" aria-label="Search">
+    </form>
+  </main>
+
+  <button id="customise" type="button">Customise</button>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <form method="dialog">
+      <h2 id="panel-title">Background</h2>
+
+      <label class="row">
+        <span>Your image</span>
+        <input id="image" type="file" accept="image/*">
+      </label>
+      <button id="remove-image" type="button" class="link">Remove image</button>
+
+      <label class="row">
+        <span>Colour</span>
+        <input id="colour" type="color" value="#1f2a37">
+      </label>
+      <p class="hint">The colour shows when there's no image.</p>
+
+      <label class="row">
+        <span>Show "Google" above search</span>
+        <input id="show-logo" type="checkbox" checked>
+      </label>
+
+      <h2>Header</h2>
+      <p class="hint">Aside sets the tab strip colour itself. Click your profile picture (top right), then … next to your profile, then Change Color.</p>
+
+      <button class="done">Done</button>
+    </form>
+  </dialog>
+
+  <script src="settings.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
