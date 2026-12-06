@@ -3,3 +3,7 @@
 *.crx
 *.pem
 .env*
+native-host/config.json
+native-host/aside_chats.bat
+native-host/com.rogertruong.aside_chats.json
+__pycache__/

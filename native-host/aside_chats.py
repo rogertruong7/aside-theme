@@ -4,8 +4,9 @@
 - {"limit": n} reads Aside's local chat list (~/.aside/u/0/state.db) read-only and
   returns titles and ids.
 - {"open": url} opens one of Aside's pages (a chat, Projects, Settings, or its new tab
-  in Ask mode). Aside blocks other extensions from opening its pages, but lets macOS
-  hand it a link, so this asks macOS to.
+  in Ask mode). Aside blocks other extensions from opening its pages, but lets the
+  system hand it a link, so this does that: macOS `open`, or on Windows Aside's .exe
+  (found by install.ps1 and kept in config.json next to this file).
 - {"ask": text} starts a chat with that prompt through the Aside CLI (aside exec), then
   opens it. Needs the CLI installed and signed in, with save-sessions enabled.
 
@@ -14,6 +15,7 @@ changes no data.
 """
 import json
 import re
+import shutil
 import sqlite3
 import struct
 import subprocess
@@ -33,12 +35,42 @@ ASIDE_URL = re.compile(
     r"|newtab\.html\?mode=ask&q=[A-Za-z0-9%._~!*'()-]*)"
 )
 
-CLI = Path.home() / ".local" / "bin" / "aside"
+WINDOWS = sys.platform == "win32"
+HERE = Path(__file__).resolve().parent
+CLI = Path(
+    shutil.which("aside")
+    or Path.home() / ".local" / "bin" / ("aside.exe" if WINDOWS else "aside")
+)
 ASIDE_PAGE = "chrome-extension://fjdhphbdlfjogobdofoaagnlnkoibdge/main.html#/u/{account}/tasks/{id}/"
 
 
 def open_in_aside(url):
-    subprocess.run(["/usr/bin/open", "-b", "at.studio.AsideBrowser", url], check=True, timeout=10)
+    if not WINDOWS:
+        subprocess.run(["/usr/bin/open", "-b", "at.studio.AsideBrowser", url], check=True, timeout=10)
+        return
+    # A running Aside takes the link and opens it in a new tab.
+    browser = json.loads((HERE / "config.json").read_text())["browser"]
+    subprocess.Popen([browser, url], **detached())
+
+
+def detached():
+    """Popen options that let a child outlive this helper (which the browser ends)."""
+    if not WINDOWS:
+        return {"start_new_session": True}
+    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    return {"creationflags": flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, "close_fds": True}
+
+
+def spawn(args, **options):
+    try:
+        return subprocess.Popen(args, **options, **detached())
+    except OSError:
+        if not WINDOWS:
+            raise
+        # The browser's job may not allow breaking away; run inside it instead.
+        options_without_breakaway = detached()
+        options_without_breakaway["creationflags"] &= ~subprocess.CREATE_BREAKAWAY_FROM_JOB
+        return subprocess.Popen(args, **options, **options_without_breakaway)
 
 
 def start_chat(text, model=None, effort=None):
@@ -56,12 +88,11 @@ def start_chat(text, model=None, effort=None):
         args += ["--model", model]
     if effort in EFFORTS:
         args += ["--effort", effort]
+    clean_old_logs()
     log = tempfile.NamedTemporaryFile("w+", prefix="aside-ask-", suffix=".log", delete=False)
-    run = subprocess.Popen(
-        args + [prompt], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-        stderr=log, start_new_session=True,
-    )
-    os.unlink(log.name)  # the open file keeps working; nothing is left behind
+    run = spawn(args + [prompt], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=log)
+    if not WINDOWS:
+        os.unlink(log.name)  # the open file keeps working; nothing is left behind
     session = None
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
@@ -81,6 +112,18 @@ def start_chat(text, model=None, effort=None):
         raise RuntimeError("Unexpected session id from Aside CLI")
     open_in_aside(ASIDE_PAGE.format(account=ACCOUNT, id=session))
     return session
+
+
+def clean_old_logs():
+    """Windows can't delete a file that's still open, so remove earlier runs' logs here."""
+    if not WINDOWS:
+        return
+    for old in Path(tempfile.gettempdir()).glob("aside-ask-*.log"):
+        try:
+            if time.time() - old.stat().st_mtime > 3600:
+                old.unlink()
+        except OSError:
+            pass
 
 
 def read_message():

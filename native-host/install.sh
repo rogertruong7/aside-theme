@@ -16,22 +16,7 @@ if [ $# -gt 0 ]; then
   IDS="$1"
 else
   # Every Aside profile that has this repo's new-tab folder loaded.
-  IDS=$(/usr/bin/python3 -I - "$ASIDE" "$REPO/new-tab" <<'PY'
-import json, os, sys
-from pathlib import Path
-aside, folder = Path(sys.argv[1]), os.path.realpath(sys.argv[2])
-ids = set()
-for prefs in list(aside.glob("*/Preferences")) + list(aside.glob("*/Secure Preferences")):
-    try:
-        settings = json.loads(prefs.read_text())["extensions"]["settings"]
-    except (OSError, ValueError, KeyError):
-        continue
-    for ext_id, ext in settings.items():
-        if ext.get("path") and os.path.realpath(ext["path"]) == folder:
-            ids.add(ext_id)
-print(" ".join(sorted(ids)))
-PY
-)
+  IDS=$(/usr/bin/python3 -I "$REPO/native-host/find_extension.py" "$ASIDE" "$REPO/new-tab")
 fi
 
 if [ -z "$IDS" ]; then

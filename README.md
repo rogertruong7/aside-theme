@@ -24,11 +24,24 @@ The new tab has Aside's chats sidebar (button at the bottom left) and a Search/A
 search box. Press Tab while typing to switch.
 
 They need a small helper, because Aside doesn't let other extensions read its chats or open its
-pages. Install it once:
+pages. Load the extension first, then install the helper once.
+
+On a Mac:
 
 ```sh
 sh native-host/install.sh
 ```
+
+On Windows, install [Python 3](https://www.python.org) (or `winget install Python.Python.3.12`), then in
+PowerShell from this repo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File native-host\install.ps1
+```
+
+It finds Aside, its `.exe` and the extension's ID by itself, and says what to pass if it can't
+(`-Browser <path to Aside's .exe>`, `-ExtensionId <id>`). The Windows version hasn't been tried
+on a real Windows machine yet.
 
 The helper (`native-host/aside_chats.py`) reads your chat list from `~/.aside/u/0/state.db`
 without changing it. When you click a chat, New chat, Projects or Settings, it asks macOS to open
