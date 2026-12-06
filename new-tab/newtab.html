@@ -10,11 +10,39 @@
 </head>
 <body>
   <nav id="bookmarks" class="bookmarks" aria-label="Bookmarks"></nav>
+
+  <button id="chats-toggle" class="chats-toggle" type="button" aria-controls="chats" aria-expanded="false" title="Chats">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+    <span class="visually-hidden">Chats</span>
+  </button>
+  <aside id="chats" class="chats" aria-label="Chats" hidden>
+    <label class="chat-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="chat-filter" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search chats">
+    </label>
+    <nav class="chat-nav">
+      <button type="button" data-path="/tasks/new">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L12 15.6 8.5 16.5l.9-3.5Z"/></svg>New chat
+      </button>
+      <button type="button" data-path="/projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4a9 9 0 0 1-18 0Z"/><path d="M5 7V5h14v2"/></svg>Projects
+      </button>
+      <button type="button" data-path="/settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Settings
+      </button>
+    </nav>
+    <h3 class="chats-heading">Chats</h3>
+    <div id="chat-list" class="chat-list"></div>
+  </aside>
   <main>
     <h1 id="logo" class="logo"><img src="google-logo.svg" alt="Google" width="272" height="92"></h1>
     <form id="search" role="search">
       <svg class="glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" name="q" type="search" placeholder="Search or type a URL" autocomplete="off" spellcheck="false" aria-label="Search">
+      <div class="mode" role="radiogroup" aria-label="Search or ask">
+        <button type="button" role="radio" data-mode="search" aria-checked="true">Search</button>
+        <button type="button" role="radio" data-mode="ask" aria-checked="false">Ask</button>
+      </div>
     </form>
   </main>
 
@@ -52,5 +80,6 @@
   <script src="settings.js"></script>
   <script src="newtab.js"></script>
   <script src="bookmarks.js"></script>
+  <script src="chats.js"></script>
 </body>
 </html>

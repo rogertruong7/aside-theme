@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Wallpaper New Tab",
-  "version": "1.3.0",
-  "description": "A new tab page with your own wallpaper and a search box.",
+  "version": "1.4.0",
+  "description": "A new tab page with your own wallpaper and a search box, with your Aside chats in a sidebar.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
@@ -11,7 +11,8 @@
     "storage",
     "unlimitedStorage",
     "bookmarks",
-    "favicon"
+    "favicon",
+    "nativeMessaging"
   ],
   "options_ui": {
     "page": "options.html",

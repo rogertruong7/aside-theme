@@ -13,6 +13,28 @@ This is an unofficial personal project. It is not affiliated with or endorsed by
 3. Click **Load unpacked** and pick the `new-tab` folder from this repo.
 4. Open a new tab. If Aside asks "Did you mean to change this page?", click **Keep it**.
 
+## Chats and Ask
+
+The new tab has Aside's chats sidebar (button at the bottom left) and a Search/Ask switch in the
+search box. Press Tab while typing to switch.
+
+They need a small helper, because Aside doesn't let other extensions read its chats or open its
+pages. Install it once:
+
+```sh
+sh native-host/install.sh
+```
+
+The helper (`native-host/aside_chats.py`) reads your chat list from `~/.aside/u/0/state.db`
+without changing it. When you click a chat, New chat, Projects or Settings, it asks macOS to open
+that Aside page, which Aside allows. The page opens in a new tab and the new tab page closes.
+⌘-click to keep it open.
+
+**Ask** opens Aside's own new tab in Ask mode with your text filled in. Press Return there to send
+it.
+
+If you loaded the extension under a different ID, pass it: `sh native-host/install.sh <id>`.
+
 ## Change the wallpaper
 
 Open a new tab and click **Customise** (bottom right). Pick your own image, or a colour. The colour
