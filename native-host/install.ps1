@@ -25,6 +25,14 @@ foreach ($candidate in @('py', 'python', 'python3')) {
   try { $exe = & $command.Source @extra -c 'import sys; print(sys.executable)' 2>$null } catch { continue }
   if ($LASTEXITCODE -eq 0 -and $exe -and (Test-Path $exe.Trim())) { $Python = $exe.Trim(); break }
 }
+# Aside ships its own Python (with sqlite3) under ~\.aside\runtime; use it if nothing else is installed.
+if (-not $Python) {
+  foreach ($exe in @("$env:USERPROFILE\.aside\runtime\python\runtime\python.exe", "$HOME\.aside\runtime\python\runtime\python.exe")) {
+    if (-not (Test-Path $exe)) { continue }
+    & $exe -c 'import sqlite3' 2>$null
+    if ($LASTEXITCODE -eq 0) { $Python = $exe; break }
+  }
+}
 if (-not $Python) {
   throw 'Python 3 not found. Install it (winget install Python.Python.3.12), then run this again.'
 }

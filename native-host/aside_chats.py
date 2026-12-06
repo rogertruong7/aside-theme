@@ -36,11 +36,46 @@ ASIDE_URL = re.compile(
 )
 
 WINDOWS = sys.platform == "win32"
+if WINDOWS:  # native messaging is raw bytes; text mode would mangle \r\n in the length prefix
+    import msvcrt
+    msvcrt.setmode(sys.stdin.fileno(), os.O_BINARY)
+    msvcrt.setmode(sys.stdout.fileno(), os.O_BINARY)
 HERE = Path(__file__).resolve().parent
-CLI = Path(
-    shutil.which("aside")
-    or Path.home() / ".local" / "bin" / ("aside.exe" if WINDOWS else "aside")
-)
+
+
+def is_browser(path):
+    """Aside's browser is also called Aside.exe and its folder is often on PATH, ahead of
+    the CLI. Running it with exec arguments opens them as tabs, so never take it for the CLI."""
+    return Path(path).parent.name.lower() == "application"
+
+
+def find_cli():
+    home = Path.home()
+    candidates = []
+    if WINDOWS:
+        # The Windows CLI installs to %LOCALAPPDATA%\Aside\CLI\current\aside.exe.
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            candidates.append(Path(local) / "Aside" / "CLI" / "current" / "aside.exe")
+        for folder in os.environ.get("PATH", "").split(os.pathsep):
+            if folder:
+                candidates += [Path(folder) / "aside.exe", Path(folder) / "aside.cmd"]
+        candidates.append(home / ".local" / "bin" / "aside.exe")
+    else:
+        found = shutil.which("aside")
+        if found:
+            candidates.append(Path(found))
+        candidates.append(home / ".local" / "bin" / "aside")
+    for candidate in candidates:
+        try:
+            if candidate.is_file() and not (WINDOWS and is_browser(candidate)):
+                return candidate
+        except OSError:
+            continue
+    return None
+
+
+CLI = find_cli()
 ASIDE_PAGE = "chrome-extension://fjdhphbdlfjogobdofoaagnlnkoibdge/main.html#/u/{account}/tasks/{id}/"
 
 
@@ -49,7 +84,14 @@ def open_in_aside(url):
         subprocess.run(["/usr/bin/open", "-b", "at.studio.AsideBrowser", url], check=True, timeout=10)
         return
     # A running Aside takes the link and opens it in a new tab.
-    browser = json.loads((HERE / "config.json").read_text())["browser"]
+    try:
+        browser = json.loads((HERE / "config.json").read_text())["browser"]
+    except (OSError, ValueError, KeyError):  # installed without config.json: look in the usual places
+        bases = [os.environ.get("LOCALAPPDATA"), os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)")]
+        found = [Path(b) / "Aside" / "Application" / "Aside.exe" for b in bases if b]
+        browser = next((str(p) for p in found if p.is_file()), None)
+        if not browser:
+            raise RuntimeError("Can't find Aside.exe. Run native-host\\install.ps1 again.")
     subprocess.Popen([browser, url], **detached())
 
 
@@ -75,7 +117,7 @@ def spawn(args, **options):
 
 def start_chat(text, model=None, effort=None):
     """Start an Aside chat with this prompt and open it. Returns the session id."""
-    if not os.access(CLI, os.X_OK):
+    if CLI is None or not os.access(CLI, os.X_OK):
         raise RuntimeError("Aside CLI not installed")
     prompt = text.strip()
     if prompt.startswith("-"):  # keep it from being read as an option
