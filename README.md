@@ -32,16 +32,16 @@ On a Mac:
 sh native-host/install.sh
 ```
 
-On Windows, install [Python 3](https://www.python.org) (or `winget install Python.Python.3.12`), then in
-PowerShell from this repo:
+On Windows, run this in PowerShell from this repo. It uses the Python that comes with Aside, or
+[Python 3](https://www.python.org) if you have it (`winget install Python.Python.3.12`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File native-host\install.ps1
 ```
 
 It finds Aside, its `.exe` and the extension's ID by itself, and says what to pass if it can't
-(`-Browser <path to Aside's .exe>`, `-ExtensionId <id>`). The Windows version hasn't been tried
-on a real Windows machine yet.
+(`-Browser <path to Aside's .exe>`, `-ExtensionId <id>`). Tried on Windows 11: the chat list
+works. Ask uses the Aside CLI from `%LOCALAPPDATA%\Aside\CLI\current`.
 
 The helper (`native-host/aside_chats.py`) reads your chat list from `~/.aside/u/0/state.db`
 without changing it. When you click a chat, New chat, Projects or Settings, it asks macOS to open
