@@ -310,12 +310,6 @@ body:has(.bookmarks[hidden]) .chats { top: 12px; }
 .suggestion-detail { flex: none; color: #5f6368; font-size: 13px; }
 .suggestion-detail::before { content: "— "; }
 
-#search.busy #q { color: #5f6368; }
-@media (prefers-reduced-motion: no-preference) {
-  #search.busy #q { animation: pulse 1.2s ease-in-out infinite; }
-}
-@keyframes pulse { 50% { opacity: 0.45; } }
-
 /* Ask tools row, under the box, like Aside's. */
 .tools {
   display: flex;

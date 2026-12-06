@@ -35,7 +35,7 @@ without changing it. When you click a chat, New chat, Projects or Settings, it a
 that Aside page, which Aside allows. The page opens in a new tab and the new tab page closes.
 ⌘-click to keep it open.
 
-**Ask** sends your prompt straight away through the Aside CLI and opens the new chat. Set the CLI
+**Ask** sends your prompt through the Aside CLI and opens the new chat straight away, while Aside answers. Set the CLI
 up once:
 
 ```sh

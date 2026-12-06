@@ -17,6 +17,8 @@ import re
 import sqlite3
 import struct
 import subprocess
+import tempfile
+import time
 import os
 import sys
 from pathlib import Path
@@ -46,20 +48,35 @@ def start_chat(text, model=None, effort=None):
     prompt = text.strip()
     if prompt.startswith("-"):  # keep it from being read as an option
         prompt = " " + prompt
-    # Wait only long enough to learn the chat's id; the chat keeps running in Aside.
-    args = [str(CLI), "exec", "--json", "--timeout", "3s"]
+    # The CLI prints the new chat's id within a fraction of a second, then waits for the
+    # answer. Open the chat as soon as the id shows; the CLI finishes on its own, writing
+    # to a log file rather than a pipe so it outlives this helper.
+    args = [str(CLI), "exec", "--timeout", "30s"]
     if model and re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+", model):
         args += ["--model", model]
     if effort in EFFORTS:
         args += ["--effort", effort]
-    run = subprocess.run(
-        args + [prompt],
-        capture_output=True, text=True, timeout=60,
+    log = tempfile.NamedTemporaryFile("w+", prefix="aside-ask-", suffix=".log", delete=False)
+    run = subprocess.Popen(
+        args + [prompt], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        stderr=log, start_new_session=True,
     )
-    try:
-        session = json.loads(run.stdout)["session"]["id"]
-    except (ValueError, KeyError, TypeError):
-        raise RuntimeError((run.stderr or run.stdout or "Aside CLI failed").strip().splitlines()[-1][:200])
+    os.unlink(log.name)  # the open file keeps working; nothing is left behind
+    session = None
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        log.seek(0)
+        output = log.read()
+        found = re.search(r"created new session: (\S+)", output)
+        if found:
+            session = found.group(1)
+            break
+        if run.poll() is not None:
+            raise RuntimeError((output.strip().splitlines() or ["Aside CLI failed"])[-1][:200])
+        time.sleep(0.02)
+    log.close()
+    if not session:
+        raise RuntimeError("Aside CLI didn't start a chat")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", session):
         raise RuntimeError("Unexpected session id from Aside CLI")
     open_in_aside(ASIDE_PAGE.format(account=ACCOUNT, id=session))

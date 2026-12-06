@@ -9,6 +9,9 @@ loadSettings(({ image, colour, hideLogo, hideBookmarks }) => {
   body.style.backgroundImage = image ? `url("${image}")` : 'none';
 });
 
+// Ready to type as soon as the tab opens.
+query.focus();
+
 document.getElementById('customise').addEventListener('click', () => panel.showModal());
 
 // Typed a URL? Go there. Anything else goes to the default search engine.
@@ -45,29 +48,27 @@ query.addEventListener('keydown', (event) => {
   setMode(form.dataset.mode === 'ask' ? 'search' : 'ask');
 });
 
-// Ask starts the chat through the Aside CLI (via the helper), which opens it in Aside.
-// Without the CLI, fall back to Aside's own new tab with the text filled in.
+// Ask starts the chat through the Aside CLI (via the helper), which opens it in Aside
+// as soon as it exists. Without the CLI, fall back to Aside's own new tab with the text
+// filled in.
+let asking = false;
 function ask(text) {
   const target = askTarget(text);
   if (target.open) return openInAside(target.open);
-  query.readOnly = true;
-  form.classList.add('busy');
-  query.value = 'Starting chat…';
+  asking = true;
   chrome.runtime.sendNativeMessage(HOST, { ask: text, model: target.model, effort: target.effort }, (reply) => {
+    asking = false;
     if (!chrome.runtime.lastError && reply?.ok) {
       chrome.tabs.getCurrent((tab) => tab && chrome.tabs.remove(tab.id));
       return;
     }
-    query.readOnly = false;
-    form.classList.remove('busy');
-    query.value = text;
     openInAside(`${ASIDE}newtab.html?mode=ask&q=${encodeURIComponent(text)}`);
   });
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (form.classList.contains('busy')) return;
+  if (asking) return;
   const text = query.value.trim();
   if (!text) return;
   if (form.dataset.mode === 'ask') {
