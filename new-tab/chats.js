@@ -2,6 +2,9 @@
 // The native helper lists the chats and opens Aside's pages (see native-host/).
 const ASIDE = 'chrome-extension://fjdhphbdlfjogobdofoaagnlnkoibdge/';
 const HOST = 'com.rogertruong.aside_chats';
+const INSTALL = navigator.userAgent.includes('Windows')
+  ? 'powershell -ExecutionPolicy Bypass -File native-host\\install.ps1'
+  : 'sh native-host/install.sh';
 
 const chats = document.getElementById('chats');
 const chatsToggle = document.getElementById('chats-toggle');
@@ -30,7 +33,7 @@ function openInAside(url, event) {
   const keep = Boolean(event && (event.metaKey || event.ctrlKey || event.button === 1));
   chrome.runtime.sendNativeMessage(HOST, { open: url }, (reply) => {
     if (chrome.runtime.lastError || !reply?.ok) {
-      showNote('Couldn\'t open Aside. Run sh native-host/install.sh from this extension\'s repo.');
+      showNote(`Couldn't open Aside. Run ${INSTALL} from this extension's repo.`);
       return;
     }
     if (!keep) chrome.tabs.getCurrent((tab) => tab && chrome.tabs.remove(tab.id));
@@ -84,7 +87,7 @@ chatFilter.addEventListener('input', renderChats);
 function loadChats() {
   chrome.runtime.sendNativeMessage(HOST, { limit: 100 }, (reply) => {
     if (chrome.runtime.lastError || !reply) {
-      showNote('To list your chats, run sh native-host/install.sh from this extension\'s repo, then reopen the tab.');
+      showNote(`To list your chats, run ${INSTALL} from this extension's repo, then reopen the tab.`);
       return;
     }
     if (reply.error) return showNote(`Couldn't read your chats: ${reply.error}`);
