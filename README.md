@@ -13,6 +13,11 @@ This is an unofficial personal project. It is not affiliated with or endorsed by
 3. Click **Load unpacked** and pick the `new-tab` folder from this repo.
 4. Open a new tab. If Aside asks "Did you mean to change this page?", click **Keep it**.
 
+## Autofill
+
+In Search mode the box completes sites you've visited (Return goes there) and lists Google
+suggestions and matching history underneath. Use ↑ ↓ to pick one and Esc to close the list.
+
 ## Chats and Ask
 
 The new tab has Aside's chats sidebar (button at the bottom left) and a Search/Ask switch in the

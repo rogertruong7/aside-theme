@@ -15,6 +15,7 @@ body {
 main { width: min(584px, 90vw); margin-top: -12vh; }
 
 #search {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -274,3 +275,37 @@ body:has(.bookmarks[hidden]) .chats { top: 12px; }
 }
 .mode button[aria-checked="true"] { background: #fff; color: #202124; font-weight: 500; box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }
 .mode button:focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
+
+/* Autofill suggestions: the box grows downward, like the address bar. */
+#search.suggesting { border-radius: 24px 24px 0 0; box-shadow: 0 1px 6px rgb(0 0 0 / 0.28); }
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 4px 0 10px;
+  list-style: none;
+  border-top: 1px solid #e8eaed;
+  border-radius: 0 0 24px 24px;
+  background: #fff;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.2);
+  clip-path: inset(0 -10px -10px -10px);
+}
+.suggestions[hidden] { display: none; }
+.suggestions li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 20px;
+  color: #202124;
+  font-size: 15px;
+  cursor: pointer;
+}
+.suggestions li img { flex: none; border-radius: 2px; }
+.suggestions li:hover, .suggestions li[aria-selected="true"] { background: #f1f3f4; }
+.suggestion-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.suggestion-detail { flex: none; color: #5f6368; font-size: 13px; }
+.suggestion-detail::before { content: "— "; }
