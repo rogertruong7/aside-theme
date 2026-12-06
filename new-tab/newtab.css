@@ -81,9 +81,10 @@ main { width: min(584px, 90vw); margin-top: -12vh; }
   right: 0;
   display: flex;
   gap: 2px;
-  padding: 6px 8px;
+  padding: 6px 8px 14px;
   overflow: hidden;
   white-space: nowrap;
+  background: linear-gradient(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0));
 }
 .bookmarks[hidden] { display: none; }
 .bm {
