@@ -47,16 +47,18 @@ main { width: min(584px, 90vw); margin-top: -12vh; }
   padding: 0 16px;
   border: 0;
   border-radius: 17px;
-  background: rgb(0 0 0 / 0.4);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 16px rgb(0 0 0 / 0.18);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
   color: #fff;
   font: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
-#customise:hover { background: rgb(0 0 0 / 0.55); }
+#customise:hover { background: rgb(255 255 255 / 0.32); }
 
 .logo {
   margin: 0 0 28px;
@@ -70,3 +72,78 @@ main { width: min(584px, 90vw); margin-top: -12vh; }
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 2px 10px rgb(0 0 0 / 0.2));
 }
 .logo[hidden] { display: none; }
+
+/* Bookmarks bar, drawn in the page. */
+.bookmarks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bookmarks[hidden] { display: none; }
+.bm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 180px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.bm:hover, .bm:focus-visible, .bm:popover-open {
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  outline: none;
+}
+.bm img { flex: none; border-radius: 3px; }
+.folder { flex: none; width: 16px; height: 16px; fill: rgb(255 255 255 / 0.9); }
+
+/* Folder menu: a Liquid Glass popover under its folder. */
+.bm-menu {
+  position: fixed;
+  position-area: bottom span-right;
+  margin: 6px 0 0;
+  min-width: 200px;
+  max-height: 60vh;
+  padding: 6px;
+  border: 0;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 12px 40px rgb(0 0 0 / 0.25);
+  overflow-y: auto;
+  font-size: 13px;
+  color: rgb(60 60 67 / 0.6);
+}
+.bm-menu .bm {
+  display: flex;
+  max-width: 320px;
+  border-radius: 10px;
+  color: #000;
+  text-shadow: none;
+}
+.bm-menu .bm:hover { background: rgb(0 0 0 / 0.06); box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+  .bm-menu { background: rgb(44 44 46 / 0.7); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 12px 40px rgb(0 0 0 / 0.4); color: rgb(235 235 245 / 0.6); }
+  .bm-menu .bm { color: #fff; }
+  .bm-menu .bm:hover { background: rgb(255 255 255 / 0.1); }
+}

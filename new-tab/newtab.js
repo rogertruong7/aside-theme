@@ -2,7 +2,8 @@ const body = document.body;
 const panel = document.getElementById('panel');
 const query = document.getElementById('q');
 
-loadSettings(({ image, colour, hideLogo }) => {
+loadSettings(({ image, colour, hideLogo, hideBookmarks }) => {
+  document.getElementById('bookmarks').hidden = Boolean(hideBookmarks);
   document.getElementById('logo').hidden = Boolean(hideLogo);
   body.style.setProperty('--bg', colour || '#1f2a37');
   body.style.backgroundImage = image ? `url("${image}")` : 'none';

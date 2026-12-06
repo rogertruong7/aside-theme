@@ -169,12 +169,49 @@ button.cell:active { background: var(--pressed); }
   .switch, .switch::after { transition: none; }
 }
 
-/* As a dialog over the new tab. */
+/* As a dialog over the new tab: Liquid Glass (iOS 26). The wallpaper shows through,
+   blurred and brightened, with a bright rim where light catches the edge. */
 dialog.sheet {
+  --glass: rgb(255 255 255 / 0.28);
+  --cell-bg: rgb(255 255 255 / 0.62);
+  --pressed: rgb(255 255 255 / 0.85);
+  --rim: rgb(255 255 255 / 0.7);
+  --secondary: rgb(40 40 46 / 0.78);
   padding: 0;
   border: 0;
-  border-radius: 14px;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  border-radius: 32px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 1px 0 0 rgb(255 255 255 / 0.25),
+    inset -1px 0 0 rgb(255 255 255 / 0.25),
+    inset 0 -1px 0 rgb(255 255 255 / 0.15),
+    0 24px 70px rgb(0 0 0 / 0.3);
 }
+@media (prefers-color-scheme: dark) {
+  dialog.sheet {
+    --glass: rgb(28 28 30 / 0.42);
+    --cell-bg: rgb(58 58 60 / 0.55);
+    --pressed: rgb(90 90 94 / 0.7);
+    --rim: rgb(255 255 255 / 0.28);
+    --secondary: rgb(235 235 245 / 0.78);
+  }
+}
+dialog.sheet .group { border-radius: 22px; }
+dialog.sheet .preview { border-radius: 22px; }
+dialog.sheet .sheet-bar { height: 60px; padding: 0 12px 0 20px; }
+
+/* Done: a glass capsule, the way iOS 26 draws toolbar buttons. */
+dialog.sheet .done {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--cell-bg);
+  box-shadow: inset 0 1px 0 var(--rim), 0 1px 4px rgb(0 0 0 / 0.08);
+}
+dialog.sheet .done:active { background: var(--pressed); }
+
 dialog.sheet:focus { outline: none; }
-dialog.sheet::backdrop { background: rgb(0 0 0 / 0.3); }
+dialog.sheet::backdrop { background: rgb(0 0 0 / 0.12); }

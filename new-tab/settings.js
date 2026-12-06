@@ -2,13 +2,15 @@
 const imageInput = document.getElementById('image');
 const colourInput = document.getElementById('colour');
 const logoInput = document.getElementById('show-logo');
+const bookmarksInput = document.getElementById('show-bookmarks');
 const removeButton = document.getElementById('remove-image');
 const preview = document.getElementById('preview');
 
 function loadSettings(onChange) {
-  const read = () => chrome.storage.local.get(['image', 'colour', 'hideLogo']).then((s) => {
+  const read = () => chrome.storage.local.get(['image', 'colour', 'hideLogo', 'hideBookmarks']).then((s) => {
     if (s.colour) colourInput.value = s.colour;
     logoInput.checked = !s.hideLogo;
+    bookmarksInput.checked = !s.hideBookmarks;
     removeButton.hidden = !s.image;
     preview.style.setProperty('--bg', s.colour || '#1f2a37');
     preview.style.backgroundImage = s.image ? `url("${s.image}")` : 'none';
@@ -39,4 +41,8 @@ colourInput.addEventListener('input', () => {
 
 logoInput.addEventListener('change', () => {
   chrome.storage.local.set({ hideLogo: !logoInput.checked });
+});
+
+bookmarksInput.addEventListener('change', () => {
+  chrome.storage.local.set({ hideBookmarks: !bookmarksInput.checked });
 });
