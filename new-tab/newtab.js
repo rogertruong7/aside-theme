@@ -9,9 +9,6 @@ loadSettings(({ image, colour, hideLogo, hideBookmarks }) => {
   body.style.backgroundImage = image ? `url("${image}")` : 'none';
 });
 
-// Ready to type as soon as the tab opens.
-query.focus();
-
 document.getElementById('customise').addEventListener('click', () => panel.showModal());
 
 // Typed a URL? Go there. Anything else goes to the default search engine.
