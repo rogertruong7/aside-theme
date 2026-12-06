@@ -53,7 +53,8 @@ The row under the box in Ask mode works like Aside's:
 Without the CLI, Ask opens Aside's own new tab with your text filled in. Press Return there to send
 it.
 
-If you loaded the extension under a different ID, pass it: `sh native-host/install.sh <id>`.
+Load the extension first: the installer finds its ID in Aside by itself. If it can't, pass the ID
+shown on the extension's card in `aside://extensions`: `sh native-host/install.sh <id>`.
 
 ## Change the wallpaper
 
