@@ -6,6 +6,7 @@
   <link rel="icon" media="(prefers-color-scheme: light)" href="icons/favicon-light.png">
   <link rel="icon" media="(prefers-color-scheme: dark)" href="icons/favicon-dark.png">
   <link rel="stylesheet" href="newtab.css">
+  <link rel="stylesheet" href="menu.css">
 </head>
 <body>
   <main>
@@ -18,32 +19,32 @@
 
   <button id="customise" type="button">Customise</button>
 
-  <dialog id="panel" aria-labelledby="panel-title">
-    <form method="dialog">
-      <h2 id="panel-title">Background</h2>
-
-      <label class="row">
-        <span>Your image</span>
-        <input id="image" type="file" accept="image/*">
-      </label>
-      <button id="remove-image" type="button" class="link">Remove image</button>
-
-      <label class="row">
-        <span>Colour</span>
-        <input id="colour" type="color" value="#1f2a37">
-      </label>
-      <p class="hint">The colour shows when there's no image.</p>
-
-      <label class="row">
-        <span>Show "Google" above search</span>
-        <input id="show-logo" type="checkbox" checked>
-      </label>
-
-      <h2>Header</h2>
-      <p class="hint">Aside sets the tab strip colour itself. Click your profile picture (top right), then … next to your profile, then Change Color.</p>
-
+  <dialog id="panel" class="sheet" autofocus aria-labelledby="panel-title">
+    <form method="dialog" class="sheet-bar">
+      <h2 id="panel-title">Customise</h2>
       <button class="done">Done</button>
     </form>
+    <div class="sheet-body">
+      <input id="image" type="file" accept="image/*" hidden>
+      <div class="preview" id="preview" role="img" aria-label="Wallpaper preview"></div>
+
+      <p class="section-label">Background</p>
+      <div class="group">
+        <button id="choose-photo" type="button" class="cell"><span class="action">Choose Photo…</span></button>
+        <label class="cell" for="colour"><span>Colour</span><input id="colour" class="swatch" type="color" value="#1f2a37"></label>
+        <button id="remove-image" type="button" class="cell destructive" hidden>Remove Photo</button>
+      </div>
+      <p class="footnote">The colour shows when there's no photo.</p>
+
+      <div class="group">
+        <label class="cell" for="show-logo"><span>Google Logo</span><input id="show-logo" class="switch" type="checkbox" role="switch" checked></label>
+      </div>
+
+      <div class="group">
+        <p class="cell"><span>Tab Colour</span><span class="value">Set in Aside</span></p>
+      </div>
+      <p class="footnote">Click your profile picture at the top right, then … next to your profile, then Change Color.</p>
+    </div>
   </dialog>
 
   <script src="settings.js"></script>

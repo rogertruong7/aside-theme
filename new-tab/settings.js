@@ -2,11 +2,16 @@
 const imageInput = document.getElementById('image');
 const colourInput = document.getElementById('colour');
 const logoInput = document.getElementById('show-logo');
+const removeButton = document.getElementById('remove-image');
+const preview = document.getElementById('preview');
 
 function loadSettings(onChange) {
   const read = () => chrome.storage.local.get(['image', 'colour', 'hideLogo']).then((s) => {
     if (s.colour) colourInput.value = s.colour;
     logoInput.checked = !s.hideLogo;
+    removeButton.hidden = !s.image;
+    preview.style.setProperty('--bg', s.colour || '#1f2a37');
+    preview.style.backgroundImage = s.image ? `url("${s.image}")` : 'none';
     onChange?.(s);
   });
   read();
@@ -21,7 +26,9 @@ imageInput.addEventListener('change', () => {
   reader.readAsDataURL(file);
 });
 
-document.getElementById('remove-image').addEventListener('click', () => {
+document.getElementById('choose-photo').addEventListener('click', () => imageInput.click());
+
+removeButton.addEventListener('click', () => {
   imageInput.value = '';
   chrome.storage.local.remove('image');
 });
